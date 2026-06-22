@@ -6,10 +6,6 @@ import requests
 import streamlit as st
 
 
-# ============================================================
-# App Configuration
-# ============================================================
-
 st.set_page_config(
     page_title="Meeting & Lecture Notes Generator",
     page_icon="📝",
@@ -17,10 +13,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-
-# ============================================================
-# Session State
-# ============================================================
 
 def initialize_session_state() -> None:
     defaults = {
@@ -37,10 +29,6 @@ def initialize_session_state() -> None:
 
 initialize_session_state()
 
-
-# ============================================================
-# LLM Utility Layer
-# ============================================================
 
 def call_llm(
     prompt: str,
@@ -187,10 +175,6 @@ def generate_mock_intelligent_response(prompt: str) -> str:
     )
 
 
-# ============================================================
-# Transcription Layer
-# ============================================================
-
 def transcribe_audio(uploaded_file) -> str:
     """
     Mock transcription function.
@@ -231,9 +215,6 @@ def transcribe_audio(uploaded_file) -> str:
         return ""
 
 
-# ============================================================
-# Agentic Workflow
-# ============================================================
 
 def summarizer_agent(transcript: str, provider: str) -> str:
     prompt = f"""
@@ -307,10 +288,6 @@ def run_agentic_analysis(transcript: str, provider: str) -> Dict[str, str]:
         return {}
 
 
-# ============================================================
-# RAG Chat
-# ============================================================
-
 def answer_question_with_context(question: str, transcript: str, provider: str) -> str:
     try:
         if not transcript.strip():
@@ -337,9 +314,6 @@ Question:
         return f"Chat response failed: {exc}"
 
 
-# ============================================================
-# UI Helpers
-# ============================================================
 
 def render_markdown_box(title: str, body: str) -> None:
     st.markdown(
@@ -362,10 +336,6 @@ def render_markdown_box(title: str, body: str) -> None:
 def transcript_available() -> bool:
     return bool(st.session_state.get("transcript", "").strip())
 
-
-# ============================================================
-# Sidebar
-# ============================================================
 
 with st.sidebar:
     st.title("Configuration")
@@ -405,9 +375,6 @@ with st.sidebar:
         st.warning("No transcript loaded")
 
 
-# ============================================================
-# Main App
-# ============================================================
 
 st.title("Meeting & Lecture Notes Generator")
 st.caption("Upload audio, generate agentic notes, and chat with your meeting history.")
@@ -420,10 +387,6 @@ tab1, tab2, tab3 = st.tabs(
     ]
 )
 
-
-# ============================================================
-# Tab 1: Upload & Transcribe
-# ============================================================
 
 with tab1:
     st.header("Ingestion & Transcription")
@@ -486,10 +449,6 @@ with tab1:
     else:
         st.info("Upload audio or paste transcript text to begin.")
 
-
-# ============================================================
-# Tab 2: Agentic Insights
-# ============================================================
 
 with tab2:
     st.header("Agentic Workflow")
@@ -554,11 +513,6 @@ This workflow simulates three specialized AI agents:
         st.info("Click Analyze Meeting to generate insights.")
     else:
         st.warning("Load a transcript first in Tab 1.")
-
-
-# ============================================================
-# Tab 3: RAG Chat
-# ============================================================
 
 with tab3:
     st.header("Chat with History")
